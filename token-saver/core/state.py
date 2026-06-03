@@ -13,6 +13,7 @@ STATE_FILENAME = "state.json"
 DEFAULT_STATE = {
     "enabled": False,
     "footer": False,
+    "turns_active": 0,
     "verbosity_rate": 0.2,
     "directive_strength": "medium",
     "last_transcript_path": None,

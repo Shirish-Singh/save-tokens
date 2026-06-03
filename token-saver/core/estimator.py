@@ -26,15 +26,27 @@ def cost(totals, pricing):
 
 
 def estimate_savings(totals, turns_active, verbosity_rate, directive_tokens,
-                     cap=0.35):
+                     cap=0.35, total_turns=None):
     rate = effective_rate(verbosity_rate, cap)
     output = totals.get("output", 0) or 0
-    raw = output * (rate / (1 - rate)) if rate < 1 else 0
-    overhead = (turns_active or 0) * (directive_tokens or 0)
+    turns_active = turns_active or 0
+    # Only attribute savings to the portion of the session the directive was
+    # actually injected. If total_turns is unknown, assume all were active.
+    if total_turns is None:
+        active_fraction = 1.0
+    elif total_turns > 0:
+        active_fraction = max(0.0, min(1.0, turns_active / total_turns))
+    else:
+        active_fraction = 0.0
+    active_output = output * active_fraction
+    raw = active_output * (rate / (1 - rate)) if rate < 1 else 0
+    overhead = turns_active * (directive_tokens or 0)
     saved = max(0, round(raw - overhead))
     return {
         "saved_output_tokens": saved,
         "rate": rate,
         "directive_overhead_tokens": overhead,
         "gross_estimate": round(raw),
+        "turns_active": turns_active,
+        "active_fraction": round(active_fraction, 3),
     }

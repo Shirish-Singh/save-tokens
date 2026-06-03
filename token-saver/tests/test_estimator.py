@@ -36,6 +36,24 @@ class TestEstimator(unittest.TestCase):
                               verbosity_rate=0.2, directive_tokens=100)
         self.assertEqual(sv["saved_output_tokens"], 0)
 
+    def test_savings_zero_when_no_active_turns(self):
+        # Plugin never enabled: turns_active=0 over a 10-turn session -> 0 saved.
+        sv = estimate_savings({"output": 10000}, turns_active=0,
+                              verbosity_rate=0.2, directive_tokens=120,
+                              total_turns=10)
+        self.assertEqual(sv["saved_output_tokens"], 0)
+        self.assertEqual(sv["active_fraction"], 0.0)
+
+    def test_savings_scales_with_active_fraction(self):
+        # Active 5 of 10 turns -> half the gross estimate.
+        full = estimate_savings({"output": 10000}, turns_active=10,
+                                verbosity_rate=0.2, directive_tokens=0,
+                                total_turns=10)["gross_estimate"]
+        half = estimate_savings({"output": 10000}, turns_active=5,
+                                verbosity_rate=0.2, directive_tokens=0,
+                                total_turns=10)["gross_estimate"]
+        self.assertEqual(half, round(full / 2))
+
 
 if __name__ == "__main__":
     unittest.main()

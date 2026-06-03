@@ -9,6 +9,7 @@ transcript on every render (spec section 13.4)."""
 import json
 import os
 import sys
+import tempfile
 
 PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PLUGIN_ROOT)
@@ -33,11 +34,15 @@ def _load_cache():
 
 def _save_cache(obj):
     try:
-        os.makedirs(home_dir(), exist_ok=True)
-        with open(_cache_path(), "w") as f:
+        d = home_dir()
+        os.makedirs(d, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=d)
+        with os.fdopen(fd, "w") as f:
             json.dump(obj, f)
+        os.replace(tmp, _cache_path())
     except OSError:
-        pass
+        if "tmp" in dir() and os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def _fmt_k(n):

@@ -48,6 +48,19 @@ class TestInject(unittest.TestCase):
                              capture_output=True, text=True, env=env)
         self.assertEqual(out.returncode, 0)
 
+    def test_turns_active_increments_and_resets_per_session(self):
+        with open(os.path.join(self.home, "state.json"), "w") as f:
+            json.dump({"enabled": True, "last_session_id": "s1",
+                       "turns_active": 0}, f)
+        run_hook({"prompt": "a", "session_id": "s1"}, self.home)
+        run_hook({"prompt": "b", "session_id": "s1"}, self.home)
+        with open(os.path.join(self.home, "state.json")) as f:
+            self.assertEqual(json.load(f)["turns_active"], 2)
+        # New session resets the counter (then increments once for this turn).
+        run_hook({"prompt": "c", "session_id": "s2"}, self.home)
+        with open(os.path.join(self.home, "state.json")) as f:
+            self.assertEqual(json.load(f)["turns_active"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

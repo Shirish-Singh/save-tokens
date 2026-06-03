@@ -20,9 +20,10 @@ def build_report(plugin_root, state, session_id=None, hint_path=None):
         return {"available": False}
 
     directive_tokens = estimate_tokens(DIRECTIVE_TEMPLATE)
-    savings = estimate_savings(totals, totals["turns"],
+    savings = estimate_savings(totals, state.get("turns_active", 0),
                                state.get("verbosity_rate", 0.2),
-                               directive_tokens, cap)
+                               directive_tokens, cap,
+                               total_turns=totals["turns"])
     return {
         "available": True,
         "transcript": path,

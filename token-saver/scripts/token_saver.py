@@ -39,6 +39,18 @@ def _summary_line(state):
             f"Est. saved: ~{_fmt_k(saved)} (model-based)")
 
 
+def _measured_summary_line(state):
+    report = build_report(PLUGIN_ROOT, state)
+    mode = "ON" if state.get("enabled") else "OFF"
+    if not report.get("available"):
+        return f"Session: usage unavailable | Mode: {mode}"
+    totals = report["totals"]
+    total = totals["input"] + totals["output"]
+    return (f"Session: {_fmt_k(total)} tokens "
+            f"(in {_fmt_k(totals['input'])} / out {_fmt_k(totals['output'])}) | "
+            f"${report['cost_usd']:.4f} | Mode: {mode}")
+
+
 def cmd_on():
     state = load_state()
     state["enabled"] = True
@@ -53,7 +65,7 @@ def cmd_off():
     state["enabled"] = False
     save_state(state)
     print("token-saver: economy mode OFF")
-    print(_summary_line(state))
+    print(_measured_summary_line(state))
 
 
 def cmd_summary():

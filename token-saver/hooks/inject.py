@@ -34,7 +34,13 @@ def main():
         changed = True
     if session_id and session_id != state.get("last_session_id"):
         state["last_session_id"] = session_id
+        state["turns_active"] = 0  # new session: reset active-turn counter
         changed = True
+
+    if state.get("enabled"):
+        state["turns_active"] = state.get("turns_active", 0) + 1
+        changed = True
+
     if changed:
         try:
             save_state(state)

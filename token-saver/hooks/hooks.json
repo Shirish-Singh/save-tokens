@@ -1,0 +1,16 @@
+{
+  "description": "token-saver: inject economy directive while enabled",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/inject.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

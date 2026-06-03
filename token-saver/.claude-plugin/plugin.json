@@ -1,0 +1,8 @@
+{
+  "name": "token-saver",
+  "description": "User-toggleable token-economy plugin: injects a concise-output directive while enabled and reports measured usage plus a modeled savings estimate.",
+  "version": "0.1.0",
+  "author": { "name": "Shirish" },
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "efficiency", "hooks"]
+}

@@ -107,7 +107,7 @@ def cmd_report():
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="save-tokens")
+    parser = argparse.ArgumentParser(prog="token-saver")
     parser.add_argument(
         "action",
         choices=["on", "off", "report", "summary", "config"])

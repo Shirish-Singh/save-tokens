@@ -1,11 +1,11 @@
 {
-  "name": "save-tokens",
+  "name": "token-saver",
   "owner": {
     "name": "Shirish"
   },
   "metadata": {
     "description": "Token-economy tooling for Claude Code",
-    "homepage": "https://github.com/Shirish-Singh/save-tokens"
+    "homepage": "https://github.com/Shirish-Singh/token-saver"
   },
   "plugins": [
     {

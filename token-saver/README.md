@@ -7,11 +7,11 @@ labeled, modeled savings estimate. It never rewrites your prompts and never chan
 the substance of an answer.
 
 ## Commands
-- `/save-tokens on` — enable economy mode (prints a statusline snippet to paste).
-- `/save-tokens off` — disable; prints a measured session summary.
-- `/save-tokens report` — measured usage + modeled savings estimate.
-- `/save-tokens summary` — one-line tally.
-- `/save-tokens config` — show state/config + statusline snippet.
+- `/token-saver on` — enable economy mode (prints a statusline snippet to paste).
+- `/token-saver off` — disable; prints a measured session summary.
+- `/token-saver report` — measured usage + modeled savings estimate.
+- `/token-saver summary` — one-line tally.
+- `/token-saver config` — show state/config + statusline snippet.
 
 ## What it does NOT do
 - It does not rewrite your prompts (a `UserPromptSubmit` hook cannot replace prompt
@@ -19,7 +19,7 @@ the substance of an answer.
 - "Tokens saved" is a modeled estimate, not a billing measurement.
 
 ## Optional: live statusline
-Run `/save-tokens config` and paste the printed `statusLine` block into your
+Run `/token-saver config` and paste the printed `statusLine` block into your
 `settings.json`.
 
 ## Prompt compression (opt-in)

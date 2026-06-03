@@ -1,4 +1,4 @@
-# token-saver
+# token-saver - in Beta
 
 A user-toggleable Claude Code **plugin** that reduces token cost during a session
 **without compromising the substance of any output and without changing the meaning

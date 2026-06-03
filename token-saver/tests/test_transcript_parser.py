@@ -54,10 +54,38 @@ class TestParseUsage(unittest.TestCase):
         self.assertTrue(r["available"])
         self.assertEqual(r["input"], 5)
 
+    def test_only_user_turns_is_unavailable(self):
+        _write_jsonl(self.path, [
+            {"type": "user", "message": {"role": "user", "content": "hi"}},
+            {"type": "user", "message": {"role": "user", "content": "again"}},
+        ])
+        r = parse_usage(self.path)
+        self.assertFalse(r["available"])
+        self.assertEqual(r["turns"], 0)
+
     def test_find_prefers_existing_hint(self):
-        self.assertEqual(find_transcript(None, self.path) or "", "")
+        self.assertIsNone(find_transcript(None, self.path))
         _write_jsonl(self.path, [{"type": "user", "message": {}}])
         self.assertEqual(find_transcript(None, self.path), self.path)
+
+    def test_find_discovers_by_session_id_glob(self):
+        # Lay out ~/.claude/projects/<proj>/<sid>.jsonl under a fake HOME.
+        fake_home = tempfile.mkdtemp()
+        sid = "sess-1234"
+        proj = os.path.join(fake_home, ".claude", "projects", "some-proj")
+        os.makedirs(proj)
+        target = os.path.join(proj, sid + ".jsonl")
+        _write_jsonl(target, [{"type": "user", "message": {}}])
+        old_home = os.environ.get("HOME")
+        os.environ["HOME"] = fake_home
+        try:
+            self.assertEqual(find_transcript(sid, None), target)
+            self.assertIsNone(find_transcript("no-such-sid", None))
+        finally:
+            if old_home is None:
+                os.environ.pop("HOME", None)
+            else:
+                os.environ["HOME"] = old_home
 
 
 if __name__ == "__main__":

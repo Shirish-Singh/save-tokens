@@ -10,6 +10,8 @@ from core.state import DEFAULT_STATE
 class TestMeter(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
+        # Isolate: ensure load_config does not pick up a real user config.
+        os.environ["TOKEN_SAVER_HOME"] = self.tmp
         self.plugin_root = os.path.dirname(os.path.dirname(__file__))
         self.transcript = os.path.join(self.tmp, "s.jsonl")
         with open(self.transcript, "w") as f:
@@ -18,6 +20,9 @@ class TestMeter(unittest.TestCase):
                 "usage": {"input_tokens": 1000, "output_tokens": 1000,
                           "cache_read_input_tokens": 0,
                           "cache_creation_input_tokens": 0}}}) + "\n")
+
+    def tearDown(self):
+        os.environ.pop("TOKEN_SAVER_HOME", None)
 
     def test_unavailable_when_no_transcript(self):
         state = dict(DEFAULT_STATE)

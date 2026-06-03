@@ -19,7 +19,7 @@ def find_transcript(session_id=None, hint_path=None):
             session_id + ".jsonl")
         matches = glob.glob(pattern)
         if matches:
-            return matches[0]
+            return sorted(matches)[0]  # deterministic if multiple ever match
     return None
 
 
@@ -51,6 +51,8 @@ def parse_usage(path):
                 result["cache_creation"] += usage.get("cache_creation_input_tokens") or 0
                 result["cache_read"] += usage.get("cache_read_input_tokens") or 0
                 if msg.get("model"):
+                    # last-seen model wins (sessions rarely switch models;
+                    # cost uses this model's pricing for all tokens).
                     result["model"] = msg.get("model")
     except OSError:
         return result

@@ -1,0 +1,18 @@
+{
+  "name": "save-tokens",
+  "owner": {
+    "name": "Shirish"
+  },
+  "metadata": {
+    "description": "Token-economy tooling for Claude Code",
+    "homepage": "https://github.com/Shirish-Singh/save-tokens"
+  },
+  "plugins": [
+    {
+      "name": "token-saver",
+      "version": "0.1.0",
+      "source": "./token-saver",
+      "description": "User-toggleable token-economy plugin: injects a concise-output directive while enabled and reports measured usage plus a modeled savings estimate."
+    }
+  ]
+}

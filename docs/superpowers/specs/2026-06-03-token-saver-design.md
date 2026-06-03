@@ -354,6 +354,9 @@ Users may read "saved" as a billing reduction. **Mitigation:** always label as
 - Persistent cross-session analytics / dashboards.
 - Modifying Claude `settings.json` automatically.
 - Any billing-manipulation claim or deterministic savings guarantee.
+- **Meaning-change detection / prompt-rewrite classification.** Would require an extra
+  LLM call per turn (added cost + latency) — violates the "nothing that increases token
+  usage" rule. `compress-prompt` (§14) stays a plain, confirm-first rewrite with no classifier.
 
 ---
 
